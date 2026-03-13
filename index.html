@@ -3,12 +3,12 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Tạo Link Shopee Affiliate</title>
+<title>Tạo Link Shopee</title>
 
 <style>
 
 body{
-font-family: Arial;
+font-family:Arial;
 background:#ffe2d2;
 padding:40px;
 text-align:center;
@@ -16,10 +16,10 @@ text-align:center;
 
 .box{
 background:white;
-padding:20px;
-border-radius:12px;
 max-width:420px;
 margin:auto;
+padding:20px;
+border-radius:10px;
 box-shadow:0 0 10px rgba(0,0,0,0.1);
 }
 
@@ -31,40 +31,39 @@ input{
 width:100%;
 padding:12px;
 margin-top:10px;
-border-radius:6px;
 border:1px solid #ccc;
+border-radius:6px;
 }
 
 button{
+width:100%;
+padding:12px;
 margin-top:10px;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
 background:#ff5722;
 color:white;
-border:none;
-padding:12px;
-width:100%;
-font-size:16px;
-border-radius:6px;
-cursor:pointer;
 }
 
-button.copy{
+.copy{
 background:#2196f3;
 }
 
-button.fb{
+.fb{
 background:#1877f2;
 }
 
 .result{
 margin-top:10px;
 word-break:break-all;
-color:#333;
 }
 
 img{
 width:100%;
-border-radius:10px;
 margin-top:15px;
+border-radius:10px;
 }
 
 </style>
@@ -74,13 +73,13 @@ margin-top:15px;
 
 <div class="box">
 
-<h2>🔗 Tạo Link Shopee</h2>
+<h2>Tạo Link Shopee</h2>
 
 <input id="link" placeholder="Dán link Shopee vào đây">
 
 <button onclick="createLink()">Tạo Link</button>
 
-<div class="result" id="result"></div>
+<div id="result" class="result"></div>
 
 <button class="copy" onclick="copyLink()">Copy Link</button>
 
@@ -90,38 +89,42 @@ margin-top:15px;
 
 <img src="z7616504655830_d56ca01855218f1c94509e0415fcdc6a.jpg">
 
-<div style="text-align:left;margin-top:15px;background:#f5f5f5;padding:10px;border-radius:8px">
-<b>Hướng dẫn</b><br>
-1. Dán link sản phẩm Shopee vào ô.<br>
-2. Nhấn "Tạo Link".<br>
-3. Nhấn "Copy Link".<br>
-4. Dán vào bình luận Facebook.
-</div>
-
 </div>
 
 <script>
 
+let generatedLink="";
+
 function createLink(){
 
-var link=document.getElementById("link").value;
+let link=document.getElementById("link").value;
 
 if(link==""){
-alert("Vui lòng dán link Shopee");
+alert("Hãy dán link Shopee");
 return;
 }
 
-var aff="17355200429";
+generatedLink=link+"?aff_id=17355200429";
 
-var newlink=link+"?aff_id="+aff;
-
-document.getElementById("result").innerText=newlink;
+document.getElementById("result").innerText=generatedLink;
 
 }
 
 function copyLink(){
 
-var text=document.getElementById("result").innerText;
+if(generatedLink==""){
+alert("Chưa có link để copy");
+return;
+}
 
-navigator.clipboard.writeText(t
+navigator.clipboard.writeText(generatedLink);
+
+alert("Đã copy link");
+
+}
+
+</script>
+
+</body>
+</html>
 ```
